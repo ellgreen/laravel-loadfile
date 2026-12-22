@@ -25,7 +25,16 @@ https://dev.mysql.com/doc/refman/8.0/en/load-data.html
 
 **Requires >= PHP 8.2 and >= Laravel 12**
 
-*Older versions of Laravel and PHP are supported through previous major versions of this library*
+*Older versions of Laravel and PHP are supported through previous releases of this library*
+
+| Package | PHP    | Laravel |
+|---------|--------|---------|
+| 4.1     | 8.2+ (8.3+ for Laravel 13) | 12, 13 |
+| 4.0     | 8.2+   | 12      |
+| 3.1     | 8.1+   | 9, 10, 11 |
+| 3.0     | 8.1+   | 9, 10   |
+| 2.0     | 8.0+   | 8, 9    |
+| 1.2     | 7.4, 8.x | 6, 7, 8 |
 
 ```bash
 composer require ellgreen/laravel-loadfile
@@ -37,10 +46,13 @@ To use local files you will need to have `local_infile` enabled for
 the client and server. To do this on the Laravel side you will need
 to add the following to the `options` part of your database config:
 ```php
-'config' => [
+'options' => [
     PDO::MYSQL_ATTR_LOCAL_INFILE => true,
 ],
 ```
+
+On PHP 8.5 and later `PDO::MYSQL_ATTR_LOCAL_INFILE` is deprecated, use
+`Pdo\Mysql::ATTR_LOCAL_INFILE` (available since PHP 8.4) instead.
 
 #### Simple file import
 
@@ -74,7 +86,7 @@ LoadFile::file('/path/to/employees.csv', $local = true)
     ->fieldsEscapedBy('\\\\')
     ->fieldsEnclosedBy('"')
     // or
-    ->fields(',', '\\\\', '"')
+    ->fields(',', '"', '\\\\')
     ->load();
 ```
 
@@ -189,7 +201,8 @@ composer check
 
 ### All tests
 
-Runs unit and feature tests against all support Laravel versions.
+Runs unit and feature tests against all supported Laravel versions, on PHP 8.5.
+Other PHP versions are tested in CI.
 
 **You will need to have [docker](https://www.docker.com/) installed for these.**
 
