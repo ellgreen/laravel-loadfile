@@ -6,6 +6,7 @@ use EllGreen\LaravelLoadFile\Laravel\Providers\LaravelLoadFileServiceProvider;
 use Illuminate\Contracts\Config\Repository;
 use Orchestra\Testbench\TestCase as OrchestraTestCase;
 use PDO;
+use Pdo\Mysql;
 
 abstract class TestCase extends OrchestraTestCase
 {
@@ -30,7 +31,8 @@ abstract class TestCase extends OrchestraTestCase
             'username' => 'loadfile',
             'password' => 'loadfile-testing',
             'options' => [
-                PDO::MYSQL_ATTR_LOCAL_INFILE => true,
+                // The PDO constant is deprecated as of PHP 8.5
+                (PHP_VERSION_ID >= 80400 ? Mysql::ATTR_LOCAL_INFILE : PDO::MYSQL_ATTR_LOCAL_INFILE) => true,
             ],
         ]);
     }

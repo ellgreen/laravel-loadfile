@@ -74,7 +74,6 @@ class Grammar extends MySqlGrammar
 
         if ($set = $query->getSet()) {
             $querySegments->push($this->compileSetColumns($set));
-            /** @psalm-suppress MissingClosureParamType|InvalidArgument */
             $values = collect($set)->filter(fn ($value) => ! $this->isExpression($value))->values();
             $bindings->push($values->toArray());
         }
@@ -119,9 +118,7 @@ class Grammar extends MySqlGrammar
 
     private function compileSetColumns(array $values): string
     {
-        /** @psalm-suppress MissingClosureParamType */
         return 'set '.collect($values)->map(function ($value, $key) {
-            /** @psalm-suppress MixedArgument */
             return $this->wrap($key).' = '.$this->parameter($value);
         })->implode(', ');
     }
