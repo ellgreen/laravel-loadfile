@@ -41,10 +41,9 @@
         ],
         "test": [
             "@docker-up",
-            "@docker-test"
+            "@php ./vendor/bin/pest --coverage --min=100"
         ],
-        "docker-up": "docker compose up -d database",
-        "docker-test": "docker compose run --rm app php tests/laravel/laravel-version-test.php"
+        "docker-up": "docker compose up -d --wait database"
     },
     "extra": {
         "laravel": {

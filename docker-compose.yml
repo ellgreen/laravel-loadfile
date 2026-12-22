@@ -1,16 +1,15 @@
 services:
-  app:
-    build: ./tests/docker
-    volumes:
-      - .:/app
-      - $HOME/.composer/cache:/root/.composer/cache
-    working_dir: /app
-
   database:
     image: mysql:8.0
     command: --local-infile
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
     environment:
       MYSQL_ROOT_PASSWORD: loadfile-testing
       MYSQL_DATABASE: loadfile
       MYSQL_USER: loadfile
       MYSQL_PASSWORD: loadfile-testing
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uloadfile", "-ploadfile-testing"]
+      interval: 2s
+      retries: 30

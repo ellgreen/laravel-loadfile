@@ -201,11 +201,19 @@ composer check
 
 ### All tests
 
-Runs unit and feature tests against all supported Laravel versions, on PHP 8.5.
-Other PHP versions are tested in CI.
+Runs unit and feature tests against a MySQL database.
 
-**You will need to have [docker](https://www.docker.com/) installed for these.**
+**You will need [docker](https://www.docker.com/) installed for the database, and PHP
+with the `pdo_mysql` extension and a coverage driver (PCOV or Xdebug).**
 
 ```shell
 composer test
 ```
+
+If port 3306 is already in use, choose another one:
+
+```shell
+DB_PORT=33060 composer test
+```
+
+This tests the PHP and Laravel versions you have installed. CI tests all supported versions.
