@@ -2,6 +2,10 @@ name: Test
 
 on:
   push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
   workflow_dispatch:
 
 jobs:
@@ -10,11 +14,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.5'
 
       - run: composer install --no-interaction --prefer-dist
 
@@ -25,11 +29,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.5'
 
       - run: composer install --no-interaction --prefer-dist
 
@@ -38,7 +42,7 @@ jobs:
   phpunit:
     strategy:
       matrix:
-        php: [8.2, 8.3, 8.4]
+        php: [8.2, 8.3, 8.4, 8.5]
         laravel: ['12.*', '13.*']
         os: [ubuntu-latest]
         include:
@@ -58,7 +62,7 @@ jobs:
       DB_HOST: 127.0.0.1
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - uses: shivammathur/setup-php@v2
         with:
